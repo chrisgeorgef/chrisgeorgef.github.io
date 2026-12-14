@@ -49,8 +49,26 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
   });
 });
 
-// A link to #templates from the My work page opens the templates straight away.
-if (location.hash === '#templates') {
-  var templates = document.querySelector('#templates details');
-  if (templates) templates.open = true;
+// A link straight to one project (for example work.html#migration) also opens its details.
+function openProject() {
+  var project = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  var details = project && project.tagName === 'ARTICLE' && project.querySelector('details');
+  if (details) details.open = true;
 }
+openProject();
+window.addEventListener('hashchange', openProject);
+
+// Fonts and pictures can finish loading after the jump to a section and push it out of place. Line it up again, unless the visitor has already moved.
+var moved = false;
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+  window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+});
+window.addEventListener('load', function () {
+  var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  function align() { if (!moved) target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    align();
+    setTimeout(align, 400);
+  });
+});

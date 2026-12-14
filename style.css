@@ -318,13 +318,21 @@ h1 span{display:block}
 .work-top .pitch{margin-top:1.25rem;max-width:44rem}
 .card .small{font-size:.9375rem;margin:0 0 .75rem}
 .card .small+p{margin-top:0}
-#delivery h4{font-size:1.0625rem;margin:1.5rem 0 1.25rem}
-#delivery .steps+p{margin-top:1.25rem}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:1rem;margin-bottom:.75rem}
+.shot img{display:block;width:100%;height:auto;border-radius:1rem;margin-bottom:.75rem}
 .shot a:hover img{outline:3px solid var(--accent);outline-offset:3px}
 .card p a{color:var(--text)}
 .card p a:hover{color:var(--accent)}
-@media(max-width:60rem){.card.w3,#ai .card:last-child,#delivery .card:last-child{grid-column:1/-1}}
+@media(max-width:60rem){.card.w3{grid-column:1/-1}}
+.card .steps-title{font-size:1.0625rem;margin:1.5rem 0 1.25rem}
+.card .result{color:var(--text);margin:0 0 1.25rem}
+.card.wide .steps{margin-bottom:1.75rem}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem 2.5rem;align-items:start}
+.teaser img,.big-line{aspect-ratio:4/3;width:100%;border-radius:1rem;margin-bottom:1.25rem}
+.teaser img{display:block;height:auto;object-fit:cover;object-position:top}
+.card .big-line{display:grid;align-content:center;padding:1.5rem;background:var(--light);color:var(--on-light);font-size:clamp(2rem,3.4vw,3rem);font-weight:700;font-stretch:68%;line-height:1;max-width:none}
+.big-line i{font:italic 400 1em/1.1 Newsreader,Georgia,serif;letter-spacing:-.03em}
+.buttons.after{margin-top:1.5rem}
+@media(max-width:60rem){.row{grid-template-columns:1fr}.teaser{grid-column:1/-1}.teaser img,.big-line{aspect-ratio:auto;height:14rem}.big-line{height:auto}}
 #recommendation .lead-quote{margin-bottom:1.5rem}
 @media(max-width:40rem){.hero .btn.work,.contact .btn.work{grid-column:1/-1}}
 @media print{.cream{background:#fff}}

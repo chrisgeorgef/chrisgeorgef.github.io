@@ -58,29 +58,102 @@
 <section class="wrap" id="ai">
   <div class="head"><h2>Built <i>with AI</i></h2></div>
   <div class="bento">
-    <article class="card w2 shot">
-      <a href="img/sprint-health-tool.png" target="_blank" rel="noopener" aria-label="Claude sprint-health tool: open the full-size picture (opens in a new tab)"><img src="img/sprint-health-closeup.png" alt="Close-up of the sprint health report mock-up: one team’s score, and tickets marked Blocked, Stale and Follow-up." width="1080" height="1200"></a>
-      <p class="small">Mock-up with dummy data. A reconstruction of the original report.</p>
-      <h3>Claude sprint-health tool</h3>
-      <p class="small">Daily report · W.A. Technology</p>
-      <p>It showed blockers, stale tickets and overdue follow-ups across five teams, and I used it every day. Together with the Jira reporting tool and a Claude skill that drafts tickets, it saved around <strong>3–4 hours a week</strong>, by my estimate.</p>
-      <p><a href="index.html#sprint-health">Read the full story</a></p>
+    <article class="card w6 row" id="sprint-health">
+      <div class="shot">
+        <a href="img/sprint-health-tool.png" target="_blank" rel="noopener"><picture><source media="(max-width:40rem)" srcset="img/sprint-health-closeup.png" width="1080" height="1398"><img src="img/sprint-health-tool.png" width="1200" height="1200" loading="lazy" alt="Mock-up of a sprint health report with a score for each team, a list of blocked and stale tickets, and draft follow-up messages. Opens full size in a new tab."></picture></a>
+        <p class="small">Mock-up with dummy data. A reconstruction of the original report. <a href="img/sprint-health-tool.png" target="_blank" rel="noopener" aria-label="Open the full-size picture (opens in a new tab)">Open full size</a></p>
+      </div>
+      <div>
+        <h3>Claude sprint-health tool</h3>
+        <p class="small">Daily report · Five teams · W.A. Technology</p>
+        <p class="result">Together with the Jira reporting tool and a Claude skill that drafts tickets, it saved around <strong>3–4 hours a week</strong>, by my estimate.</p>
+        <div class="story">
+          <div><h4>Problem</h4>
+          <p>Blockers, stale tickets and overdue follow-ups were spread over several boards and had to be chased by hand.</p></div>
+          <div><h4>What I did</h4>
+          <p>I designed and built it, and used it every day. The morning report covered around 70 tickets across five teams. It worked because it solved a problem people already felt.</p></div>
+          <details class="more">
+            <summary class="btn">How I made the decisions</summary>
+            <h4>Decisions</h4>
+            <ul>
+              <li>I built it from Claude agents, artefacts and skills, so I could change it as fast as the teams' needs changed.</li>
+              <li>I used fixed day limits to flag stale tickets and overdue follow-ups.</li>
+              <li>I decided whether to chase at all, how firmly, and whether a blocker should go to the Product Owner.</li>
+            </ul>
+            <h4>How it worked</h4>
+            <ul>
+              <li>Team cards showed a health score, the days left in the sprint and what was blocked.</li>
+              <li>Each blocked ticket showed its chain of blockers across teams, and who held it.</li>
+              <li>A chase list gave me a ready-to-copy message for each person, and a changes view showed what had moved since yesterday.</li>
+            </ul>
+            <h4>What the AI got wrong</h4>
+            <p>Claude occasionally gave me the report in the chat without updating the saved version of the artefact. I fixed it by changing an instruction in the skill.</p>
+            <h4>What I would change</h4>
+            <p>Improve the format of the draft messages.</p>
+          </details>
+        </div>
+      </div>
     </article>
-    <article class="card w2 shot">
-      <a href="img/jira-reporting-tool.png" target="_blank" rel="noopener" aria-label="Jira reporting tool: open the full-size picture (opens in a new tab)"><img src="img/jira-reporting-closeup.png" alt="Close-up of the Jira reporting tool mock-up: sprint tickets grouped by status." width="1080" height="1200"></a>
-      <p class="small">Mock-up with dummy data. A reconstruction of the original report.</p>
-      <h3>Jira reporting tool</h3>
-      <p class="small">Internal tool · W.A. Technology</p>
-      <p>It replaced manual reporting and gave the company visibility of sprint trends and risks. The teams I coordinated and their Product Owners used it, and I provided it to other Scrum Masters.</p>
-      <p><a href="index.html#jira-tool">Read the full story</a></p>
+    <article class="card w6 row" id="jira-tool">
+      <div class="shot">
+        <a href="img/jira-reporting-tool.png" target="_blank" rel="noopener"><picture><source media="(max-width:40rem)" srcset="img/jira-reporting-closeup.png" width="1080" height="1272"><img src="img/jira-reporting-tool.png" width="1500" height="875" loading="lazy" alt="Mock-up of a sprint report with team buttons, a comparison with the last sprint, and sections for Done, In progress, Blockers, At risk and Dependencies. Opens full size in a new tab."></picture></a>
+        <p class="small">Mock-up with dummy data. A reconstruction of the original report. <a href="img/jira-reporting-tool.png" target="_blank" rel="noopener" aria-label="Open the full-size picture (opens in a new tab)">Open full size</a></p>
+      </div>
+      <div>
+        <h3>Jira reporting tool</h3>
+        <p class="small">Internal tool · Five teams · W.A. Technology</p>
+        <p class="result">It replaced manual reporting and gave the company visibility of sprint trends and risks.</p>
+        <div class="story">
+          <div><h4>Problem</h4>
+          <p>Each morning meant checking every team's board and updating Confluence by hand. Sprint trends and risks were hard to see in one place.</p></div>
+          <div><h4>What I did</h4>
+          <p>I built the tool by directing Claude. The teams I coordinated and their Product Owners used it, and I provided it to other Scrum Masters for their own teams. It made morning preparation much quicker.</p></div>
+          <details class="more">
+            <summary class="btn">How I made the decisions</summary>
+            <h4>Decisions</h4>
+            <ul>
+              <li>I chose a lean single view over carrying on with manual board checks.</li>
+              <li>I limited its Jira access to the teams I coordinated. Other Scrum Masters added their own teams to their copies.</li>
+              <li>Claude suggested a plain-English line on the value of each ticket. The Product Owner or I could edit it before saving.</li>
+            </ul>
+            <h4>How it worked</h4>
+            <ul>
+              <li>It had sections for Done, In progress, Blockers, At risk and Dependencies, and a comparison with the previous sprint.</li>
+              <li>Each ticket linked to Jira and showed its assignee and status. Blocked tickets showed the team or person they depended on.</li>
+            </ul>
+            <h4>What I would change</h4>
+            <p>Add a way to email people directly from the tool, and host it as an app in its own environment.</p>
+          </details>
+        </div>
+      </div>
     </article>
-    <article class="card w2 shot">
-      <a href="img/cms-reporting-tool.png" target="_blank" rel="noopener" aria-label="CMS reporting tool: open the full-size picture (opens in a new tab)"><img src="img/cms-reporting-closeup.png" alt="Close-up of the CMS reporting tool mock-up: two sprints compared on velocity, tickets and bugs." width="1080" height="1200"></a>
-      <p class="small">Mock-up with dummy data. A reconstruction of the original report.</p>
-      <h3>CMS reporting tool</h3>
-      <p class="small">Sprint reporting · W.A. Technology</p>
-      <p>It compared sprints, suggested reasons for the results and exported reports for managers. It was used for the report meetings with the Head of Product and the CTO, every two weeks.</p>
-      <p><a href="index.html#cms">Read the full story</a></p>
+    <article class="card w6 row" id="cms">
+      <div class="shot">
+        <a href="img/cms-reporting-tool.png" target="_blank" rel="noopener"><picture><source media="(max-width:40rem)" srcset="img/cms-reporting-closeup.png" width="1080" height="1200"><img src="img/cms-reporting-tool.png" width="1500" height="1286" loading="lazy" alt="Mock-up of a report comparing two sprints, with a ticket table, AI insights and export buttons. Opens full size in a new tab."></picture></a>
+        <p class="small">Mock-up with dummy data. A reconstruction of the original report. In this example, Sprint 24 beat Sprint 23 on velocity and bug count, and completed fewer tickets. <a href="img/cms-reporting-tool.png" target="_blank" rel="noopener" aria-label="Open the full-size picture (opens in a new tab)">Open full size</a></p>
+      </div>
+      <div>
+        <h3>CMS reporting tool</h3>
+        <p class="small">Sprint reporting · W.A. Technology</p>
+        <p class="result">It was used for the report meetings with the Head of Product and the CTO, every two weeks.</p>
+        <div class="story">
+          <div><h4>Problem</h4>
+          <p>The sprint report was manual and slow. It meant pulling Jira data together, working out why sprints did or did not complete, and reformatting everything for Confluence.</p></div>
+          <div><h4>What I did</h4>
+          <p>I defined the requirements, workflow and iterations, and built it entirely with Claude, with no hand-written code. I kept improving it afterwards, adding a risk log, a Completed Tickets section and a better action list.</p></div>
+          <details class="more">
+            <summary class="btn">How it worked</summary>
+            <ul>
+              <li>It could report on one sprint, compare two, or cover a date range.</li>
+              <li>For closed sprints, it separated completed work from work carried over.</li>
+              <li>AI insights gave a summary, possible reasons and recommended next actions.</li>
+              <li>It had two exports: a high-level report for managers and a full report. Both could be copied into Confluence or saved as a PDF.</li>
+            </ul>
+            <h4>What I would change</h4>
+            <p>Move it out of Claude and into its own hosted app, and let people email the reports straight from it.</p>
+          </details>
+        </div>
+      </div>
     </article>
     <article class="card w2">
       <h3>A Claude skill that drafts Jira tickets</h3>
@@ -88,13 +161,13 @@
     </article>
     <article class="card w2">
       <h3>AI products of my own</h3>
-      <p>I lead my main product from idea to release: the requirements, pricing, roadmap and the build itself, using Claude Code. A developer reviews the code before each release. It has not launched yet, and more products are in development, so the details stay private.</p>
+      <p>I lead my main product from idea to release: the requirements, pricing, roadmap and the build itself, using Claude Code. A developer reviews the code before each release. It has not launched yet, and more products are in development.</p>
     </article>
     <article class="card w2">
       <h3>A territory map for a sales professional</h3>
       <p>An interactive map for planning and presenting sales territories. I shaped it through rounds of feedback from the person who uses it, then added a secure online version.</p>
     </article>
-    <article class="card w6 light">
+    <article class="card w4 light">
       <h3>How I build</h3>
       <ul class="how">
         <li><b>Claude Code</b> builds the product from my requirements, and I test each version.</li>
@@ -103,6 +176,10 @@
         <li><b>Browser checks (Playwright)</b> are run by Claude to catch problems before I test.</li>
       </ul>
     </article>
+    <article class="card w2">
+      <h3>A lesson from planning poker</h3>
+      <p>My planning-poker tool was the first artefact I built with Claude, and it was barely used. My sprint-health tool worked because it solved a real daily problem.</p>
+    </article>
   </div>
 </section>
 
@@ -110,11 +187,11 @@
 <section class="wrap" id="delivery">
   <div class="head"><h2>Product and <i>delivery</i></h2></div>
   <div class="bento">
-    <article class="card w6">
-      <h3>Launching a platform in new languages</h3>
+    <article class="card w6 wide" id="localisation">
+      <h3>Balancing production fixes and roadmap, and launching localisation</h3>
       <p class="small">Product Owner · Fintech · Red Acre</p>
-      <p>I took localisation from idea to launch. It went live in English first, then French, while my team kept handling live bugs. Early on, I told stakeholders that three months was not achievable, and we delivered in phases.</p>
-      <h4>How localisation went from idea to launch</h4>
+      <p class="result">Localisation went live in English first, then French, while my team kept handling live bugs.</p>
+      <h4 class="steps-title">How localisation went from idea to launch</h4>
       <ol class="steps">
         <li><b>Idea</b> The company wanted a platform that was easier to adapt to other locations and languages</li>
         <li><b>Investigation</b> How much work was involved, and the QA testing needed</li>
@@ -124,24 +201,105 @@
         <li><b>French live</b> Second language released</li>
         <li><b>Trading news page</b> Location-based trading articles, shortly after</li>
       </ol>
-      <p><a href="index.html#localisation">Read the full story</a></p>
+      <div class="story">
+        <div><h4>Problem</h4>
+        <p>My team handled live bugs first and also owned large roadmap features. Both competed for the same developers. The company also wanted a platform that was easier to adapt to other locations and languages.</p></div>
+        <div><h4>What I did</h4>
+        <p>I owned and prioritised the backlog, ran sprint ceremonies and covered Scrum Master duties when there was no dedicated one. I took localisation from idea to launch.</p></div>
+        <details class="more">
+          <summary class="btn">How I made the decisions</summary>
+          <h4>Decisions</h4>
+          <ul>
+            <li>The split ran at roughly 40% production fixes to 60% roadmap. There was no fixed formula; I weighed each ticket case by case.</li>
+            <li>For a critical bug, I usually chose the person with the most context, or had them brief another developer.</li>
+            <li>An early localisation estimate came up on a stakeholder call. I said it needed investigating first, then told stakeholders that three months was not achievable.</li>
+            <li>We delivered in phases: the internationalisation (i18n) foundation, translation and QA, then one language at a time. Support agents who spoke each language checked the translations.</li>
+          </ul>
+          <h4>What it cost</h4>
+          <p>Localisation took six to seven months. Roadmap features were sometimes delayed to cover production fixes, and I told stakeholders when that happened.</p>
+          <h4>What came next</h4>
+          <p>A trading news page, showing articles based on the user's location, followed shortly after.</p>
+          <h4>What I would change</h4>
+          <p>Validate the estimate and scope before any date is mentioned in front of stakeholders.</p>
+        </details>
+      </div>
     </article>
-    <article class="card w3">
+    <article class="card w6 wide" id="migration">
       <h3>Bringing a new client onto the platform, on time</h3>
       <p class="small">Client migration · Fintech · Red Acre</p>
-      <p>The new brand went live on the date promised to the client, with no downtime. I held back one part that was not ready, because customers could still open accounts, deposit, withdraw and trade without it.</p>
-      <p><a href="index.html#migration">Read the full story</a></p>
+      <p class="result">The new brand went live on the date promised to the client, with no downtime.</p>
+      <div class="story">
+        <div><h4>Problem</h4>
+        <p>A new client was joining a platform that other brands already used. The go-live date had been promised, and time for preparation and QA was tight. The biggest risk was cross-branding: another brand's name appearing in the new client's emails, chats or FAQs.</p></div>
+        <div><h4>What I did</h4>
+        <p>I wrote the test cases, was one of the testers, and made sure nothing was failing before go-live. I created the chat templates. I had written the platform's original FAQs, so I also adapted them to give the new brand its own wording.</p></div>
+        <details class="more">
+          <summary class="btn">How I made the decisions</summary>
+          <h4>Decisions</h4>
+          <ul>
+            <li>Parts of the trading account creation screens were not ready: the design and wording did not look right to me. I decided to release everything else on time and move that part to a later release, and let management know.</li>
+            <li>It was safe to wait, because customers could still open accounts, deposit, withdraw and trade.</li>
+            <li>Support checked for cross-branding as well as the testers. We found it several times in testing and fixed it before go-live.</li>
+          </ul>
+          <h4>What I would change</h4>
+          <p>Add one more round of testing before go-live, because people rush when a deadline is close.</p>
+        </details>
+      </div>
     </article>
-    <article class="card w3" id="templates">
+    <article class="card w6" id="templates">
       <h3>Ticket templates for every team</h3>
-      <p class="small">Epic, story, task, bug and spike · W.A. Technology</p>
-      <p>Tickets arrived unclear, so I had to chase people for detail. I introduced standard templates across all teams. They cut ambiguity at pickup, friction at handoff and blockers reaching sprint planning.</p>
-      <p><a href="index.html#templates">See the templates and two example tickets</a></p>
+      <p>Tickets arrived unclear, so I had to chase people for detail. I introduced standard templates across all teams at W.A. Technology. They cut ambiguity at pickup, friction at handoff and blockers reaching sprint planning.</p>
+      <details class="open">
+        <summary class="btn">See the templates</summary>
+        <div class="templates">
+          <section><h4>Epic</h4><ul><li>Summary</li><li>Background and problem</li><li>Goal and value</li><li>Scope (in and out)</li><li>Acceptance criteria</li><li>Dependencies and risks</li><li>Stakeholders</li><li>Additional information</li></ul></section>
+          <section><h4>Story</h4><ul><li>Summary (as a user, I want, so that)</li><li>Context</li><li>Acceptance criteria</li><li>Out of scope</li><li>Dependencies</li><li>Design and docs</li><li>Test notes</li><li>Additional information</li></ul></section>
+          <section><h4>Bug</h4><ul><li>Summary</li><li>Environment</li><li>Device: Mobile or Desktop</li><li>Steps to reproduce</li><li>Expected result</li><li>Actual result</li><li>Impact and severity</li><li>Workaround</li><li>Figma link (Front-End teams only)</li><li>Additional information</li></ul></section>
+          <section><h4>Task</h4><ul><li>Summary</li><li>Purpose</li><li>Steps or checklist</li><li>Acceptance criteria</li><li>Additional information</li></ul></section>
+          <section><h4>Spike</h4><ul><li>Summary (the question)</li><li>Why we need it</li><li>Time-box</li><li>Approach</li><li>Expected output</li><li>Decision owner</li><li>Additional information</li></ul></section>
+        </div>
+        <p class="note">Dummy data throughout.</p>
+        <div class="tickets">
+          <section>
+            <h4>DEMO-221 · Clear message when a form fails validation (Story)</h4>
+            <dl>
+              <dt>Summary</dt><dd>As a customer, I want a clear message when my form fails validation, so that I know what to fix.</dd>
+              <dt>Context</dt><dd>Customers abandon the form when errors are not explained.</dd>
+              <dt>Acceptance criteria</dt><dd>Each failed field shows a plain-language message. The message disappears once the field is valid. Messages work on mobile and desktop.</dd>
+              <dt>Out of scope</dt><dd>Changes to the validation rules themselves.</dd>
+              <dt>Dependencies</dt><dd>DEMO-205 (shared error component).</dd>
+              <dt>Design and docs</dt><dd>Figma frame for the error states.</dd>
+              <dt>Test notes</dt><dd>Check each field type and both device sizes.</dd>
+              <dt>Additional information</dt><dd>Screenshot of current behaviour.</dd>
+            </dl>
+          </section>
+          <section>
+            <h4>DEMO-309 · Saved filter resets after refresh (Bug)</h4>
+            <dl>
+              <dt>Summary</dt><dd>Saved filter resets to default after the page is refreshed.</dd>
+              <dt>Environment</dt><dd>Production, latest release.</dd>
+              <dt>Device</dt><dd>Mobile</dd>
+              <dt>Steps to reproduce</dt><dd>1. Open the dashboard. 2. Apply and save a filter. 3. Refresh the page.</dd>
+              <dt>Expected result</dt><dd>The saved filter is still applied.</dd>
+              <dt>Actual result</dt><dd>The default view is shown.</dd>
+              <dt>Impact and severity</dt><dd>Medium. Affects anyone using saved filters.</dd>
+              <dt>Workaround</dt><dd>Re-apply the filter after each refresh.</dd>
+              <dt>Figma link</dt><dd>Figma frame for the dashboard filters.</dd>
+              <dt>Additional information</dt><dd>Screen recording of the issue.</dd>
+            </dl>
+          </section>
+        </div>
+        <h4>Why this helps</h4>
+        <p>The developer can pick the ticket up without asking questions. QA can test against the acceptance criteria. The bug carries device and steps, so it can be reproduced the first time.</p>
+      </details>
     </article>
-    <article class="card w6">
-      <h3>Documentation and writing</h3>
-      <p class="small">Red Acre · Kindred Group (Unibet)</p>
-      <p>I wrote over <strong>3,000 knowledge-base articles</strong> at Red Acre and an <strong>80+ page guide</strong> used by the whole support department at Kindred. The articles were all written without AI.</p>
+    <article class="card w3 light">
+      <h3 class="num">3,000+ articles</h3>
+      <p>I wrote over 3,000 knowledge-base articles at Red Acre: FAQs, company documentation and procedures. <strong>All written without AI.</strong></p>
+    </article>
+    <article class="card w3">
+      <h3 class="num">80+ pages</h3>
+      <p>At Kindred Group (Unibet), I created a document of email and chat templates, procedures and quick guides. The whole support department used it.</p>
     </article>
   </div>
 </section>
@@ -154,6 +312,18 @@
     <figure><blockquote>In conclusion, Chris's unique blend of skills and attributes make him an exceptional product owner and a joy to work with.</blockquote><figcaption><b>Moha Movahedmanesh</b> Worked with Chris at Red Acre when Chris was Product Owner</figcaption></figure>
   </div>
   <p class="buttons"><a class="btn" href="index.html#recommendations">Read more recommendations</a></p>
+  </div>
+</section>
+
+<!-- ========== BUILD THIS FOR YOUR TEAM ========== -->
+<section class="offer">
+  <div class="wrap">
+    <h2>Build this <i>for your team</i></h2>
+    <div>
+      <p class="big">If your team has a problem you want solved with AI, I can build a tool for it.</p>
+      <p>I build my tools by directing AI, not by writing code. I start lean, with a problem people already feel. AI suggestions stay editable, and a person decides what is used.</p>
+      <p><a class="btn dark" href="mailto:christopherf26@outlook.com?subject=A%20tool%20for%20our%20team">Email me about a tool</a></p>
+    </div>
   </div>
 </section>
 

@@ -311,6 +311,16 @@ h1 span{display:block}
 .glance span{color:var(--soft)}
 .glance .yrs{white-space:nowrap}
 @media(max-width:40rem){.glance li{grid-template-columns:1fr}}
+/* ---------- QR code (phone menu) ---------- */
+.menu nav button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #0003;color:var(--on-light);font:600 1rem/1.5 Archivo,sans-serif;padding:.75rem 1rem;min-height:2.75rem;cursor:pointer}
+.menu nav button[hidden]{display:none}
+.qr{margin:auto;width:min(22rem,calc(100% - 2rem));max-height:calc(100% - 1rem);border:0;border-radius:1.5rem;padding:1.5rem;background:#fff;color:var(--on-light);text-align:center}
+.qr::backdrop{background:#000c}
+.qr h2{font-size:1.5rem;line-height:1.1}
+.qr img{display:block;width:min(100%,17.5rem,55vh);height:auto;margin:.75rem auto}
+.qr p{font-size:.9375rem;overflow-wrap:anywhere}
+.qr p b{display:block;font-size:1.0625rem}
+.qr .btn{margin-top:1rem;width:100%;justify-content:center}
 /* ---------- My work page (work.html) ---------- */
 .card.w3{grid-column:span 3}
 .work-top{margin-top:clamp(2rem,5vw,4rem)}

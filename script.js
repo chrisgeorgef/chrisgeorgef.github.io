@@ -72,3 +72,13 @@ window.addEventListener('load', function () {
     setTimeout(align, 400);
   });
 });
+
+// "Show QR code" in the phone menu, so someone else can scan the page.
+var qr = document.getElementById('qr');
+var qrOpen = document.getElementById('qr-open');
+if (qr && qrOpen && qr.showModal) {
+  qrOpen.hidden = false;
+  qrOpen.addEventListener('click', function () { menu.open = false; qr.showModal(); });
+  qr.addEventListener('click', function (e) { if (e.target === qr) qr.close(); }); // a tap outside closes it
+  qr.addEventListener('close', function () { menu.querySelector('summary').focus({ preventScroll: true }); });
+}

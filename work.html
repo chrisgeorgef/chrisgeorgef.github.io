@@ -34,6 +34,7 @@
         <a href="#delivery">Product and delivery</a>
         <a href="#contact">Contact</a>
         <a href="index.html">Full portfolio</a>
+        <button type="button" id="qr-open" hidden>Show QR code</button>
       </nav>
     </details>
     <nav class="links" aria-label="Main">
@@ -343,6 +344,13 @@
 
 <footer class="wrap">© 2026 Christopher George Farrugia · Katowice area, Poland</footer>
 
+
+<dialog class="qr" id="qr" aria-labelledby="qr-title">
+  <h2 id="qr-title">Scan to open my portfolio</h2>
+  <img src="img/qr-portfolio.svg" width="280" height="280" alt="QR code that opens chrisgeorgef.github.io">
+  <p><b>Christopher George Farrugia</b>chrisgeorgef.github.io</p>
+  <form method="dialog"><button class="btn dark">Close</button></form>
+</dialog>
 
 <script src="script.js"></script>
 
